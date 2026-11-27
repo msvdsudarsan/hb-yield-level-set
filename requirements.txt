@@ -1,0 +1,3 @@
+# pip-installable packages used for every number in out/
+numpy==2.5.3
+scipy==1.18.1

@@ -1,0 +1,33 @@
+# Online Resource 1: numerical validation for the Herschel–Bulkley layer with plate feedback
+
+Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
+Journal: Journal of Applied Mechanics and Technical Physics
+Author: Sri Venkata Durga Sudarsan Madhyannapu (ORCID 0009-0001-2126-6428)
+Affiliation: Department of Mathematics, School of Sciences, Humanities and Management, Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu, Andhra Pradesh 521212, India
+Corresponding author: msvdsudarsan@gmail.com
+
+Python scripts, data and results for the computations reported in Section 7 of the article.
+
+## Contents
+- `code/hb_solver.py`: implicit Euler / P1 finite-element solver for the unregularised Herschel–Bulkley layer (damped modified Newton, acceptance by the exact residual, max-norm at most 1e-10).
+- `code/run_validation.py`: the 90 runs (72 main-matrix runs, 18 refinement and regularisation runs); writes `all_runs.csv` and `newton_step_log.csv`.
+- `code/front_tables.py`, `code/convergence_tables.py`, `code/long_time.py`: derived tables.
+- `tests/test_failure_controls.py`: failure controls; exit code 0 means every control behaves as required.
+- `results/`: CSV output of the runs reported in the article.
+
+## Reproduction
+Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the repository root, about one minute:
+
+    cd code
+    python -I run_validation.py ../results
+    python -I front_tables.py ../results
+    python -I convergence_tables.py ../results
+    python -I long_time.py ../results
+    cd ..
+    python -I tests/test_failure_controls.py
+
+The test file is a directed script and is run with the command above; `pytest` skips it.
+Expected: 90 runs, 39,650 time steps, no non-converged step, largest accepted residual below 1e-10.
+
+## Licence
+MIT (see `LICENSE`).
