@@ -12,6 +12,7 @@ Python scripts, data and results for the computations reported in Section 7 of t
 - `code/hb_solver.py`: implicit Euler / P1 finite-element solver for the unregularised Herschel–Bulkley layer (damped modified Newton, acceptance by the exact residual, max-norm at most 1e-10).
 - `code/run_validation.py`: the 90 runs (72 main-matrix runs, 18 refinement and regularisation runs); writes `all_runs.csv` and `newton_step_log.csv`.
 - `code/front_tables.py`, `code/convergence_tables.py`, `code/long_time.py`: derived tables.
+- `code/worked_example.py`: the arithmetic of the worked example in physical units (Section 7.6): yield height, initial energy, decay constants and the guaranteed width of the yield band.
 - `tests/test_failure_controls.py`: failure controls; exit code 0 means every control behaves as required.
 - `results/`: CSV output of the runs reported in the article.
 
@@ -23,6 +24,7 @@ Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the rep
     python -I front_tables.py ../results
     python -I convergence_tables.py ../results
     python -I long_time.py ../results
+    python -I worked_example.py
     cd ..
     python -I tests/test_failure_controls.py
 
