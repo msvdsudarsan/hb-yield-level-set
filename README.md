@@ -13,6 +13,7 @@ Python scripts, data and results for the computations reported in Section 7 of t
 - `code/run_validation.py`: the 90 runs (72 main-matrix runs, 18 refinement and regularisation runs); writes `all_runs.csv` and `newton_step_log.csv`.
 - `code/front_tables.py`, `code/convergence_tables.py`, `code/long_time.py`: derived tables.
 - `code/worked_example.py`: the arithmetic of the worked example in physical units (Sections 7.6 and 7.7, cement paste and kaolin slurry): yield height, initial energy, decay constants, the effect of the gain and the guaranteed width of the yield band.
+- `code/sensitivity.py`: the sensitivity of the guaranteed quantities of Sections 7.6 and 7.7 to changes of $\tau_Y$, $K$, $\rho$ and $n$ by 10 and 20 % (Section 7.8). It first checks that the baseline reproduces `worked_example.py` and stops with an error otherwise; the output is `results/sensitivity.csv`.
 - `tests/test_failure_controls.py`: failure controls; exit code 0 means every control behaves as required.
 - `results/`: CSV output of the runs reported in the article.
 
@@ -25,6 +26,7 @@ Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the rep
     python -I convergence_tables.py ../results
     python -I long_time.py ../results
     python -I worked_example.py
+    python -I sensitivity.py
     cd ..
     python -I tests/test_failure_controls.py
 
