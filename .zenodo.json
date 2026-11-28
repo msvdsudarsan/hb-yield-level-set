@@ -5,7 +5,10 @@
   "creators": [
     {"name": "Madhyannapu, Sri Venkata Durga Sudarsan",
      "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu, Vijayawada Rural, Andhra Pradesh, India",
-     "orcid": "0009-0001-2126-6428"}
+     "orcid": "0009-0001-2126-6428"},
+    {"name": "Kankipati, Subbarao",
+     "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu, Vijayawada Rural, Andhra Pradesh, India",
+     "orcid": "0009-0000-3953-2950"}
   ],
   "license": "MIT",
   "keywords": ["Herschel-Bulkley fluid", "yield surface", "Bregman distance", "gradient flow", "finite element"]
