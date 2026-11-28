@@ -15,6 +15,7 @@ Python scripts, data and results for the computations reported in Section 7 of t
 - `code/worked_example.py`: the arithmetic of the worked example in physical units (Sections 7.6 and 7.7, cement paste and kaolin slurry): yield height, initial energy, decay constants, the effect of the gain and the guaranteed width of the yield band.
 - `code/sensitivity.py`: one-at-a-time deterministic sensitivity of the guaranteed quantities of Sections 7.6 and 7.7 to assumed changes of $\tau_Y$, $K$, $\rho$ and $n$ by 10 and 20 % (Section 7.8), and the gain study of Table 5. In the rows for $\rho$ the dimensionless gain $\rho kH=2$ is held fixed, so the dimensional gain $k$ changes with $\rho$; the rows `rho (k fixed)` keep $k$ at its baseline value. The two conventions are reported separately. The script first checks that the baseline reproduces `worked_example.py` and stops with an error otherwise; the output is `results/sensitivity.csv` and `results/table5.csv`.
 - `code/tightness.py`: (a) ratio of the actual half-width of the yield level set to the guaranteed half-width over the 72 main-matrix runs (Section 7.3), stopping with an error if the band bound is violated; (b) benchmark of the solver against the exact Newtonian solution (Section 7.1); (c) late-time energy against the implicit Euler analogue of the bound (19) (Section 7.5). In `tightness.csv` the ratio is the actual half-width divided by the guaranteed half-width $\eta$, taken over the steps with a crossing and $\eta<Y_*$; `first_time_eta_below_Ystar` is the first such time. Output: `results/tightness.csv`, `results/benchmark_newtonian.csv`, `results/late_time_bound.csv`.
+- `code/reference_check.py`: compares the run of Section 7.3 with a refined run (N = 400, dt = 5e-4) for n = 0.5 and n = 2 and tests the refined run against the band inequality; output `results/reference_check.csv`.
 - `tests/test_failure_controls.py`: failure controls; exit code 0 means every control behaves as required.
 - `results/`: CSV output of the runs reported in the article.
 
@@ -27,6 +28,7 @@ Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the rep
     python -I convergence_tables.py ../results
     python -I long_time.py ../results
     python -I tightness.py ../results
+    python -I reference_check.py ../results
     python -I worked_example.py
     python -I sensitivity.py
     cd ..
