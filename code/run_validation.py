@@ -69,8 +69,9 @@ def bound_sequence(E0, g_inv, dt, steps):
 
 
 def run_case(args):
-    n, k, pname, N, dt, T, eps, cid = args
-    M = Model(n, k, N=N, dt=dt, eps=eps)
+    n, k, pname, N, dt, T, eps, cid = args[:8]
+    bug = args[8] if len(args) > 8 else False       # failure control only: wrong forcing term
+    M = Model(n, k, N=N, dt=dt, eps=eps, forcing_bug=bug)
     s0 = profile(M, pname)
     d_v, C_v = barrier_constants_from_v0(M, s0)
     wall_yield_ok = d_v < YSTAR / H - 1e-9
@@ -123,13 +124,32 @@ def run_case(args):
                energy_ineq_violation_max=-np.min(dE), D_increase_max=Dmono,
                tD_minus_E0_max=tD, D_vs_2Ehalf_max=Dhalf, band_violation_max=band_viol,
                Yminus_T=Yfirst[-1], Yminus_t0p6=Yfirst[i06], Yminus_minus_Ydelta_min=ygap,
-               decay_bound_violation_max=np.max(E - Bseq * (1 + 1e-9) - 1e-14), lam1_discrete=lam,
+               decay_bound_violation_max=np.max(E[1:] - Bseq[1:]), lam1_discrete=lam,
                ainv_inf=M.ainv_inf(), per_step_solution_error_bound=eps_s,
                barrier_margin_min=nmin, barrier_margin_exceeds_per_step_bound=bool(nmin > eps_s),
                newton_steps=len(nl), newton_max_iter=max(x[1] for x in nl),
                newton_max_residual=max(x[2] for x in nl), newton_nonconverged_steps=sum(1 for x in nl if not x[3]))
     steplog = [(cid, m, it, res, int(cv)) for (m, it, res, cv) in nl]
     return row, steplog
+
+
+# Pass/fail gate for the numerical checks of the theorems (Table 2). Each entry: column, largest admissible value.
+# The tolerances are at the level of the solver certificate (max-norm residual 1e-10) or of double rounding.
+GATE = (('lower_barrier_residual_min', None, -1e-10), ('upper_barrier_residual_min', None, -1e-10),
+        ('acc_bound_violation', 1e-10, None), ('energy_ineq_violation_max', 1e-12, None),
+        ('D_increase_max', 1e-12, None), ('tD_minus_E0_max', 1e-12, None), ('D_vs_2Ehalf_max', 1e-12, None),
+        ('band_violation_max', 1e-12, None), ('decay_bound_violation_max', 'E0', None))
+
+
+def theorem_violations(row):
+    """Names of the checks that fail for one run; an empty list means every check passes."""
+    bad = []
+    for col, hi, lo in GATE:
+        v = row[col]
+        if hi == 'E0': hi = 1e-12 * row['E0']
+        if hi is not None and not v <= hi: bad.append(col)
+        if lo is not None and not v >= lo: bad.append(col)
+    return bad
 
 
 def main():
@@ -153,6 +173,10 @@ def main():
     with open(os.path.join(OUT, 'newton_step_log.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['case_id', 'step', 'newton_iterations', 'final_residual', 'converged'])
         for _, sl in res: w.writerows(sl)
+    bad = [(r['case_id'], theorem_violations(r)) for r in rows if theorem_violations(r)]
+    if bad:
+        sys.exit('theorem check violated in %d run(s): %s' % (len(bad), bad[:5]))
+    print('theorem checks: all %d runs pass' % len(rows))
     print('runs:', len(rows), ' newton steps logged:', sum(len(sl) for _, sl in res),
           ' non-converged:', sum(r['newton_nonconverged_steps'] for r in rows),
           ' max residual: %.2e' % max(r['newton_max_residual'] for r in rows))

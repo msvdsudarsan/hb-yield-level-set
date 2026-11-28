@@ -45,6 +45,25 @@ M = Model(1.0, 2.0, N=100, dt=4e-3); rec = M.run(M.Sstar + 0.2 * np.sin(np.pi * 
 D = np.array([r[3] for r in rec]); Db = D.copy(); Db[50] *= 1.5
 check('C4 D-monotonicity accepts true run and rejects corrupted run',
       np.max(D[2:] - D[1:-1]) < 1e-12 and np.max(Db[2:] - Db[1:-1]) > 1e-3)
+# C5: the pass/fail gate of the Table 2 theorem checks (run_validation.py) must accept a clean run and reject
+# (a) a run with the wrong forcing term and (b) each admissible-value check pushed past its limit
+import tempfile, importlib
+sys.argv = [sys.argv[0], tempfile.mkdtemp()]
+rv = importlib.import_module('run_validation')
+clean, _ = rv.run_case((1.0, 2.0, '3_crossing_amp0.10', 100, 4e-3, 0.4, 0.0, 0))
+wrong, _ = rv.run_case((1.0, 2.0, '3_crossing_amp0.10', 100, 4e-3, 0.4, 0.0, 0, True))
+check('C5a clean run passes the gate, wrong-forcing run is rejected (%d checks fail)' % len(rv.theorem_violations(wrong)),
+      rv.theorem_violations(clean) == [] and len(rv.theorem_violations(wrong)) >= 3)
+for col, hi, lo in rv.GATE:
+    row = dict(clean); row[col] = (1.0 if hi is not None else -1.0)
+    check('C5b %s pushed past its limit is the only check that fails' % col, rv.theorem_violations(row) == [col])
+# C6: run_validation.main must stop with a non-zero exit when a check fails
+rv.theorem_violations = lambda r: ['planted']
+try:
+    rv.main(); stopped = False
+except SystemExit as e:
+    stopped = bool(e.code)
+check('C6 main() exits non-zero when a theorem check fails', stopped)
 # P1 (consistency, not a failure control): positivity without any upper barrier. Large v0 well above beta(S_*+C) for moderate C.
 M = Model(1.0, 2.0, N=100, dt=4e-3); y = M.y[:100]
 s0 = M.Sstar + 40.0 * np.exp(-((y - 0.3) / 0.05) ** 2)          # tall spike, no useful upper barrier

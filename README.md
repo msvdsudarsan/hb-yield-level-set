@@ -18,7 +18,7 @@ Python scripts, data and results for the computations reported in Section 7 of t
 - `results/`: CSV output of the runs reported in the article.
 
 ## Reproduction
-Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the repository root, about one minute:
+Python 3.13 (see `RUNTIME.txt`), `pip install -r requirements.txt`. From the repository root, under a minute:
 
     cd code
     python -I run_validation.py ../results
