@@ -1,8 +1,8 @@
 # Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
 # Journal: Journal of Applied Mechanics and Technical Physics
 # Authors: Sri Venkata Durga Sudarsan Madhyannapu and Kankipati Subbarao
-# Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics, School of Sciences, Humanities and Management,
-# Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu, Eluru District, Andhra Pradesh 521212, India; msvdsudarsan@gmail.com
+# Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics - School of Sciences, Humanities and Management,
+# Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India; msvdsudarsan@gmail.com
 # Online Resource 1
 """
 (a) Tightness of the level-set band: ratio of the actual half-width of the yield level set about Y* to the
@@ -47,7 +47,7 @@ for n in (0.5, 1.0, 2.0):
                     ratios.append(act / eta)
             if ratios:
                 rows.append((n, k, p, t_inf, min(ratios), float(np.median(ratios)), max(ratios)))
-lines = ['n,k,profile,first_time_eta_below_Ystar,min_ratio,median_ratio,max_ratio  (ratio = actual half-width / eta, at times with a crossing and eta < Y*)']
+lines = ['n,k,profile,first_time_eta_below_Ystar,min_ratio,median_ratio,max_ratio']
 lines += ['%g,%g,%s,%.4g,%.4g,%.4g,%.4g' % r for r in rows]
 open(os.path.join(out, 'tightness.csv'), 'w').write('\n'.join(lines) + '\n')
 mx = max(r[6] for r in rows)
