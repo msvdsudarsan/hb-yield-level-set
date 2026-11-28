@@ -1,9 +1,9 @@
 # Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
-# Journal: Journal of Applied Mechanics and Technical Physics
+# Journal: Nonlinear Analysis: Real World Applications
 # Authors: Sri Venkata Durga Sudarsan Madhyannapu and Kankipati Subbarao
 # Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics - School of Sciences, Humanities and Management,
 # Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India; msvdsudarsan@gmail.com
-# Online Resource 1
+# Supplementary material
 """
 (a) Tightness of the level-set band: ratio of the actual half-width of the yield level set about Y* to the
     guaranteed half-width eta(t) = sqrt(H D(t)) / (rho a*), over the runs of Section 7.3 that have a crossing.

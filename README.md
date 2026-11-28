@@ -1,7 +1,7 @@
-# Online Resource 1: numerical validation for the Herschel–Bulkley layer with plate feedback
+# Supplementary material: numerical validation for the Herschel–Bulkley layer with plate feedback
 
 Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
-Journal: Journal of Applied Mechanics and Technical Physics
+Journal: Nonlinear Analysis: Real World Applications
 Authors: Sri Venkata Durga Sudarsan Madhyannapu (ORCID 0009-0001-2126-6428) and Kankipati Subbarao (ORCID 0009-0000-3953-2950)
 Affiliation: Department of Mathematics - School of Sciences, Humanities and Management, Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India
 Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, msvdsudarsan@gmail.com

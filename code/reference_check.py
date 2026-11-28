@@ -1,9 +1,9 @@
 # Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
-# Journal: Journal of Applied Mechanics and Technical Physics
+# Journal: Nonlinear Analysis: Real World Applications
 # Authors: Sri Venkata Durga Sudarsan Madhyannapu and Kankipati Subbarao
 # Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics - School of Sciences, Humanities and Management,
 # Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India; msvdsudarsan@gmail.com
-# Online Resource 1
+# Supplementary material
 """
 Comparison with a refined reference. For n = 0.5 and n = 2 (gain k = 2, the initial profile with a crossing),
 the run of Section 7.3 (N = 100, dt = 4e-3) is compared with a finer run (N = 400, dt = 5e-4) started from the
