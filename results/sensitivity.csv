@@ -12,6 +12,10 @@ cement paste,rho,-0.20,0.025263,2.0130,4.740
 cement paste,rho,-0.10,0.028012,1.7893,5.620
 cement paste,rho,+0.10,0.032010,1.4640,7.328
 cement paste,rho,+0.20,0.033509,1.3420,8.167
+cement paste,rho (k fixed),-0.20,0.025263,1.8590,5.062
+cement paste,rho (k fixed),-0.10,0.028012,1.7233,5.799
+cement paste,rho (k fixed),+0.10,0.032010,1.5143,7.122
+cement paste,rho (k fixed),+0.20,0.033509,1.4312,7.734
 kaolin slurry,baseline,+0.00,0.013209,30.1837,0.138
 kaolin slurry,tauY,-0.20,0.014967,23.1442,0.202
 kaolin slurry,tauY,-0.10,0.014088,26.3213,0.168
@@ -29,3 +33,7 @@ kaolin slurry,n,-0.20,0.013209,17.1378,0.201
 kaolin slurry,n,-0.10,0.013209,23.3256,0.164
 kaolin slurry,n,+0.10,0.013209,37.6109,0.119
 kaolin slurry,n,+0.20,0.013209,45.5225,0.104
+kaolin slurry,rho (k fixed),-0.20,0.011011,82.4171,0.041
+kaolin slurry,rho (k fixed),-0.10,0.012232,47.5719,0.080
+kaolin slurry,rho (k fixed),+0.10,0.014008,20.4591,0.217
+kaolin slurry,rho (k fixed),+0.20,0.014674,14.5614,0.321

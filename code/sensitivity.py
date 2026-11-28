@@ -1,7 +1,11 @@
 """Sensitivity of the guaranteed quantities of Sections 7.6 and 7.7 to the material data.
 
 Each of tau_Y, K, rho (and n for the kaolin slurry) is changed one at a time by -20, -10, +10 and +20 %,
-with the target acceleration a_* and the dimensionless gain rho*k*H held fixed. For each case the script
+with the target acceleration a_* and the dimensionless gain rho*k*H held fixed (so that the dimensional gain
+k = rho*k*H/(rho*H) changes together with rho). For the density a second set of rows, "rho (k fixed)", keeps
+the dimensional gain k at its baseline value, so that rho*k*H changes in proportion to rho. The two
+conventions are reported separately and are not mixed. Table 5 of the paper (cement paste, gain study) is
+recomputed at the end and written to ../results/table5.csv. For each case the script
 reports the steady yield height Y_*, the guaranteed decay constant lambda (Theorem 2(a), n <= 1) and the
 guaranteed time for the half-width eta(t) of Corollary 2(a) to fall below 1 mm.
 The baseline values must reproduce worked_example.py; otherwise the script stops with an error.
@@ -13,6 +17,8 @@ from scipy.optimize import brentq
 
 
 def omega(H, rk):
+    if rk == 0:
+        return np.pi / (2 * H)
     return brentq(lambda w: w * np.cos(w * H) / np.sin(w * H) + rk, np.pi / (2 * H) + 1e-9, np.pi / H - 1e-9)
 
 
@@ -48,6 +54,10 @@ for name, c in CASES.items():
             q = dict(base); q[p] = base[p] * (1 + d)
             Ys, lam, t1 = guaranteed(**q)
             rows.append((name, p, d, Ys, lam, t1))
+    for d in LEVELS:  # density with the dimensional gain k held fixed: rho*k*H scales with rho
+        q = dict(base); q["rho"] = base["rho"] * (1 + d); q["rhokH"] = base["rhokH"] * (1 + d)
+        Ys, lam, t1 = guaranteed(**q)
+        rows.append((name, "rho (k fixed)", d, Ys, lam, t1))
 
 os.makedirs("../results", exist_ok=True)
 with open("../results/sensitivity.csv", "w", newline="") as f:
@@ -57,4 +67,22 @@ with open("../results/sensitivity.csv", "w", newline="") as f:
         w.writerow([r[0], r[1], f"{r[2]:+.2f}", f"{r[3]:.6f}", f"{r[4]:.4f}", f"{r[5]:.3f}"])
 print("case, parameter, change, Y*(mm), lambda(1/s), t(eta<=1mm)(s)")
 for r in rows:
-    print(f"{r[0]:14s} {r[1]:9s} {r[2]:+.2f}  {1e3*r[3]:7.2f}  {r[4]:8.3f}  {r[5]:8.2f}")
+    print(f"{r[0]:14s} {r[1]:13s} {r[2]:+.2f}  {1e3*r[3]:7.2f}  {r[4]:8.3f}  {r[5]:8.2f}")
+
+# Table 5: gain study for the cement paste; bound on the plate acceleration from Corollary 1(b), a_*(1 + rho*k*H*Y_*/H)
+c = CASES["cement paste"]
+t5 = []
+for g in (0.0, 0.5, 2.0, 8.0, 50.0):
+    q = {k: c[k] for k in ("H", "rho", "tauY", "a", "K", "n")}
+    Ys, lam, t1 = guaranteed(rhokH=g, **q)
+    w = omega(c["H"], g / c["H"])
+    t5.append((g, w * c["H"], lam, t1, c["a"] * (1 + g * Ys / c["H"])))
+lam0 = t5[0][2]
+with open("../results/table5.csv", "w", newline="") as f:
+    w_ = csv.writer(f)
+    w_.writerow(["rho_k_H", "omega_k_H", "lambda_1_per_s", "lambda_over_lambda0", "t_eta_1mm_s", "Up_prime_bound_m_per_s2"])
+    for g, wH, lam, t1, ub in t5:
+        w_.writerow([f"{g:g}", f"{wH:.3f}", f"{lam:.3f}", f"{lam/lam0:.2f}", f"{t1:.1f}", f"{ub:.2f}"])
+print("Table 5: rho*k*H, omega_k*H, lambda, ratio, t(1mm), bound on Up'")
+for g, wH, lam, t1, ub in t5:
+    print(f"{g:6g} {wH:6.3f} {lam:7.3f} {lam/lam0:5.2f} {t1:6.1f} {ub:7.2f}")
