@@ -2,8 +2,8 @@
 
 Article: "Dissipation Bounds for Yield-Surface Relaxation in a Herschel–Bulkley Layer with Plate Feedback"
 Journal: Nonlinear Analysis: Real World Applications
-Authors: Sri Venkata Durga Sudarsan Madhyannapu (ORCID 0009-0001-2126-6428) and Kankipati Subbarao (ORCID 0009-0000-3953-2950)
-Affiliation: Department of Mathematics - School of Sciences, Humanities and Management, Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarappadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India
+Authors: Sri Venkata Durga Sudarsan Madhyannapu (ORCID 0009-0001-2126-6428), Lakshmi Appidi (ORCID 0000-0001-7685-9119), Kankipati Subbarao (ORCID 0009-0000-3953-2950), A. Savitha Mary (ORCID 0000-0002-6627-1335), G. Arunagiri (ORCID 0009-0002-3657-8819) and V. Sravana Kumar (ORCID 0009-0005-8268-3873)
+Affiliations: Madhyannapu and Subbarao: Department of Mathematics - School of Sciences, Humanities and Management, Dr. RVR NRI Institute of Technology (Deemed to be University), Pothavarapadu Village, Agiripalli Mandal, Eluru District, Andhra Pradesh - 521212, India; Appidi: Department of Mathematics, CMR Technical Campus, Kandlakoya, Medchal Road, Hyderabad, Telangana - 501401, India; Savitha Mary: Department of Mathematics, SRM Institute of Science and Technology, Ramapuram, Chennai - 600089, India; Arunagiri: Department of Mathematics, Sri Indu Institute of Engineering and Technology, Sheriguda, Hyderabad - 501510, India; Sravana Kumar: Department of Mathematics, Sree Rama Engineering College (Autonomous), Karakambaadi Road, Tirupati - 517501, India
 Corresponding author: Sri Venkata Durga Sudarsan Madhyannapu, msvdsudarsan@gmail.com
 
 Python scripts, data and results for the computations reported in Section 7 of the article.
